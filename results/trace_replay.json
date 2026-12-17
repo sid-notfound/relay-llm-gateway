@@ -1,0 +1,371 @@
+{
+  "source": "Azure LLM inference trace 2023, conversation split",
+  "rows_replayed": 40,
+  "successes": 40,
+  "errors": 0,
+  "wall_s": 1.5006495419656858,
+  "latencies_ms": [
+    45.131459017284214,
+    34.84904207289219,
+    39.08891696482897,
+    35.60762491542846,
+    35.10370897129178,
+    34.97283300384879,
+    33.934874925762415,
+    34.509000019170344,
+    35.616999957710505,
+    37.6677920576185,
+    38.60470908693969,
+    35.30500002671033,
+    35.7372920261696,
+    35.10104201268405,
+    35.820042015984654,
+    39.77162507362664,
+    37.96587500255555,
+    34.09408300649375,
+    35.57770804036409,
+    36.56204103026539,
+    38.459209026768804,
+    36.01054206956178,
+    36.56533302273601,
+    35.23579193279147,
+    34.80570903047919,
+    35.71850003208965,
+    37.39745810162276,
+    35.853874986059964,
+    35.19408300053328,
+    35.956833977252245,
+    37.7327500609681,
+    37.56270802114159,
+    36.9674579706043,
+    35.672208992764354,
+    38.312750053592026,
+    34.53487507067621,
+    34.35033396817744,
+    36.671374924480915,
+    37.93937503360212,
+    38.93195802811533
+  ],
+  "rows": [
+    {
+      "context_tokens": 374,
+      "generated_tokens": 44,
+      "status_code": 200,
+      "latency_ms": 45.131459017284214,
+      "provider": "mock",
+      "request_id": "a277a3d3-8109-4ff8-b592-ad54b41e8ca9"
+    },
+    {
+      "context_tokens": 396,
+      "generated_tokens": 109,
+      "status_code": 200,
+      "latency_ms": 34.84904207289219,
+      "provider": "mock",
+      "request_id": "43fdc355-9834-48c0-b834-ec123f94f0d1"
+    },
+    {
+      "context_tokens": 879,
+      "generated_tokens": 55,
+      "status_code": 200,
+      "latency_ms": 39.08891696482897,
+      "provider": "mock",
+      "request_id": "2e6fa23b-a817-4121-9717-eb0b27edbb74"
+    },
+    {
+      "context_tokens": 91,
+      "generated_tokens": 16,
+      "status_code": 200,
+      "latency_ms": 35.60762491542846,
+      "provider": "mock",
+      "request_id": "933f9b1b-3279-43c1-9a20-ddd86dd9e886"
+    },
+    {
+      "context_tokens": 91,
+      "generated_tokens": 16,
+      "status_code": 200,
+      "latency_ms": 35.10370897129178,
+      "provider": "mock",
+      "request_id": "a5c7f6d3-d0c3-495a-b5fc-09ba57bb49fa"
+    },
+    {
+      "context_tokens": 381,
+      "generated_tokens": 84,
+      "status_code": 200,
+      "latency_ms": 34.97283300384879,
+      "provider": "mock",
+      "request_id": "47bb222a-6f1d-4532-af6e-64d6f8f09419"
+    },
+    {
+      "context_tokens": 1313,
+      "generated_tokens": 142,
+      "status_code": 200,
+      "latency_ms": 33.934874925762415,
+      "provider": "mock",
+      "request_id": "62369d82-2945-4bf1-b87a-1072f476ac05"
+    },
+    {
+      "context_tokens": 388,
+      "generated_tokens": 84,
+      "status_code": 200,
+      "latency_ms": 34.509000019170344,
+      "provider": "mock",
+      "request_id": "029c03da-c67e-4e56-a6f5-968fbee83bd7"
+    },
+    {
+      "context_tokens": 242,
+      "generated_tokens": 14,
+      "status_code": 200,
+      "latency_ms": 35.616999957710505,
+      "provider": "mock",
+      "request_id": "82ffddf2-45f1-4fa8-aa62-843aab02873e"
+    },
+    {
+      "context_tokens": 209,
+      "generated_tokens": 152,
+      "status_code": 200,
+      "latency_ms": 37.6677920576185,
+      "provider": "mock",
+      "request_id": "a1f6c646-4316-4b88-9de9-213ae58c748c"
+    },
+    {
+      "context_tokens": 394,
+      "generated_tokens": 124,
+      "status_code": 200,
+      "latency_ms": 38.60470908693969,
+      "provider": "mock",
+      "request_id": "5780fc2d-065d-47a6-9cdb-d9ed273b3985"
+    },
+    {
+      "context_tokens": 394,
+      "generated_tokens": 59,
+      "status_code": 200,
+      "latency_ms": 35.30500002671033,
+      "provider": "mock",
+      "request_id": "80896a2a-1deb-403f-bbd7-07a7a7ba6011"
+    },
+    {
+      "context_tokens": 1315,
+      "generated_tokens": 174,
+      "status_code": 200,
+      "latency_ms": 35.7372920261696,
+      "provider": "mock",
+      "request_id": "d3c6cd75-502f-4b0b-aa24-e40e77a67697"
+    },
+    {
+      "context_tokens": 2221,
+      "generated_tokens": 15,
+      "status_code": 200,
+      "latency_ms": 35.10104201268405,
+      "provider": "mock",
+      "request_id": "862a01aa-c2ac-431a-a6fc-3390cb65e2b3"
+    },
+    {
+      "context_tokens": 389,
+      "generated_tokens": 90,
+      "status_code": 200,
+      "latency_ms": 35.820042015984654,
+      "provider": "mock",
+      "request_id": "62f48ee3-347d-410b-b0dd-c49bb96234fa"
+    },
+    {
+      "context_tokens": 415,
+      "generated_tokens": 106,
+      "status_code": 200,
+      "latency_ms": 39.77162507362664,
+      "provider": "mock",
+      "request_id": "763046a9-8d10-41ff-826a-e0896c4774fa"
+    },
+    {
+      "context_tokens": 120,
+      "generated_tokens": 12,
+      "status_code": 200,
+      "latency_ms": 37.96587500255555,
+      "provider": "mock",
+      "request_id": "c52ee0b5-73e0-44e2-bde5-8265f7f062bb"
+    },
+    {
+      "context_tokens": 369,
+      "generated_tokens": 74,
+      "status_code": 200,
+      "latency_ms": 34.09408300649375,
+      "provider": "mock",
+      "request_id": "16b6e200-d2d2-484a-a82a-abf2bc9a0782"
+    },
+    {
+      "context_tokens": 206,
+      "generated_tokens": 162,
+      "status_code": 200,
+      "latency_ms": 35.57770804036409,
+      "provider": "mock",
+      "request_id": "a69f453a-0fee-483e-9825-2142d13c2bab"
+    },
+    {
+      "context_tokens": 1353,
+      "generated_tokens": 142,
+      "status_code": 200,
+      "latency_ms": 36.56204103026539,
+      "provider": "mock",
+      "request_id": "c20af604-819a-481c-82e6-a76bd62b9a81"
+    },
+    {
+      "context_tokens": 197,
+      "generated_tokens": 152,
+      "status_code": 200,
+      "latency_ms": 38.459209026768804,
+      "provider": "mock",
+      "request_id": "40fd6a29-835a-4b04-978d-4c86201282c2"
+    },
+    {
+      "context_tokens": 181,
+      "generated_tokens": 154,
+      "status_code": 200,
+      "latency_ms": 36.01054206956178,
+      "provider": "mock",
+      "request_id": "8fffc3cf-1f29-490c-a5ab-f76a585ec156"
+    },
+    {
+      "context_tokens": 388,
+      "generated_tokens": 54,
+      "status_code": 200,
+      "latency_ms": 36.56533302273601,
+      "provider": "mock",
+      "request_id": "750d3afb-cbd5-4831-a9cd-9bce96e8466b"
+    },
+    {
+      "context_tokens": 4085,
+      "generated_tokens": 62,
+      "status_code": 200,
+      "latency_ms": 35.23579193279147,
+      "provider": "mock",
+      "request_id": "8a60ff08-20f2-4624-adae-38bf8bbff492"
+    },
+    {
+      "context_tokens": 2584,
+      "generated_tokens": 170,
+      "status_code": 200,
+      "latency_ms": 34.80570903047919,
+      "provider": "mock",
+      "request_id": "7a05d70f-c1df-49ed-82b6-dff36b6cd0e7"
+    },
+    {
+      "context_tokens": 203,
+      "generated_tokens": 147,
+      "status_code": 200,
+      "latency_ms": 35.71850003208965,
+      "provider": "mock",
+      "request_id": "8259288e-2aec-490f-978d-434b9093c3fa"
+    },
+    {
+      "context_tokens": 126,
+      "generated_tokens": 194,
+      "status_code": 200,
+      "latency_ms": 37.39745810162276,
+      "provider": "mock",
+      "request_id": "eff404bc-baaa-4297-a1ab-acbe9d8fe6be"
+    },
+    {
+      "context_tokens": 389,
+      "generated_tokens": 87,
+      "status_code": 200,
+      "latency_ms": 35.853874986059964,
+      "provider": "mock",
+      "request_id": "662c6692-9c1e-408b-a54a-9468b2718cff"
+    },
+    {
+      "context_tokens": 2548,
+      "generated_tokens": 116,
+      "status_code": 200,
+      "latency_ms": 35.19408300053328,
+      "provider": "mock",
+      "request_id": "0bab2238-29f6-452d-a7bd-2193e781d5de"
+    },
+    {
+      "context_tokens": 91,
+      "generated_tokens": 16,
+      "status_code": 200,
+      "latency_ms": 35.956833977252245,
+      "provider": "mock",
+      "request_id": "4763a8b3-a4d1-41a9-8e2e-a48c438e5827"
+    },
+    {
+      "context_tokens": 4081,
+      "generated_tokens": 74,
+      "status_code": 200,
+      "latency_ms": 37.7327500609681,
+      "provider": "mock",
+      "request_id": "b050acb6-5fad-40ed-ba71-40617572f076"
+    },
+    {
+      "context_tokens": 181,
+      "generated_tokens": 123,
+      "status_code": 200,
+      "latency_ms": 37.56270802114159,
+      "provider": "mock",
+      "request_id": "9bd2d918-a451-4d4e-9e94-9fbc5c6738d3"
+    },
+    {
+      "context_tokens": 191,
+      "generated_tokens": 217,
+      "status_code": 200,
+      "latency_ms": 36.9674579706043,
+      "provider": "mock",
+      "request_id": "8dae20e9-465a-4e17-8b8b-d14094f3d869"
+    },
+    {
+      "context_tokens": 27,
+      "generated_tokens": 183,
+      "status_code": 200,
+      "latency_ms": 35.672208992764354,
+      "provider": "mock",
+      "request_id": "3bb57ee8-57b5-462e-a3c2-c1b0f6916333"
+    },
+    {
+      "context_tokens": 203,
+      "generated_tokens": 217,
+      "status_code": 200,
+      "latency_ms": 38.312750053592026,
+      "provider": "mock",
+      "request_id": "beae0d14-2d83-4664-9b4f-78f13959fcf2"
+    },
+    {
+      "context_tokens": 398,
+      "generated_tokens": 81,
+      "status_code": 200,
+      "latency_ms": 34.53487507067621,
+      "provider": "mock",
+      "request_id": "d6d8c142-09cd-4a83-b85b-9e34213f0b94"
+    },
+    {
+      "context_tokens": 126,
+      "generated_tokens": 172,
+      "status_code": 200,
+      "latency_ms": 34.35033396817744,
+      "provider": "mock",
+      "request_id": "ad62c566-b62d-4999-ba39-25d559abc1b9"
+    },
+    {
+      "context_tokens": 209,
+      "generated_tokens": 181,
+      "status_code": 200,
+      "latency_ms": 36.671374924480915,
+      "provider": "mock",
+      "request_id": "aa7258f9-8c18-4357-9b09-ee591060866c"
+    },
+    {
+      "context_tokens": 209,
+      "generated_tokens": 181,
+      "status_code": 200,
+      "latency_ms": 37.93937503360212,
+      "provider": "mock",
+      "request_id": "a17a34ac-8b09-4218-b27e-db6e007a52ce"
+    },
+    {
+      "context_tokens": 28,
+      "generated_tokens": 175,
+      "status_code": 200,
+      "latency_ms": 38.93195802811533,
+      "provider": "mock",
+      "request_id": "a350e780-3eff-468b-a957-d58e5f172656"
+    }
+  ]
+}

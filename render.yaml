@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: relay-llm-gateway
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: RELAY_DEMO_API_KEY
+        sync: false
+      - key: RELAY_ADMIN_TOKEN
+        generateValue: true
+      - key: ENABLE_MOCK
+        value: "true"
+      - key: OPENROUTER_MODEL
+        value: openrouter/free
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-20b
+      - key: DEFAULT_DAILY_TOKEN_BUDGET
+        value: "2000"
+      - key: DEFAULT_RATE_LIMIT_RPM
+        value: "20"

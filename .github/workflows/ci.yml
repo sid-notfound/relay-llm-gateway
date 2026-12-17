@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: relay
+          POSTGRES_PASSWORD: relay
+          POSTGRES_DB: relay
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U relay -d relay"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://relay:relay@localhost:5432/relay
+      REDIS_URL: redis://localhost:6379/0
+      ENABLE_MOCK: "true"
+      PROVIDER_ORDER: mock,mock_backup
+      OPENROUTER_API_KEY: ""
+      GROQ_API_KEY: ""
+      MAX_RETRIES: "0"
+      RETRY_BACKOFF_S: "0.01"
+      CIRCUIT_FAILURE_THRESHOLD: "2"
+      CIRCUIT_COOLDOWN_S: "0.4"
+      MOCK_LATENCY_MS: "5"
+      RELAY_DEMO_API_KEY: relay_demo_ci
+      RELAY_ADMIN_TOKEN: relay_admin_ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run tests
+        run: pytest -q
+      - name: Scan for secrets
+        run: python scripts/scan_secrets.py

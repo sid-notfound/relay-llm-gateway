@@ -1,0 +1,11 @@
+{
+  "source": "Azure LLM inference trace 2023, conversation split",
+  "rows_replayed": 40,
+  "successes": 40,
+  "errors": 0,
+  "wall_s": 1.5006495419656858,
+  "p50_ms": 35.83695850102231,
+  "p95_ms": 39.12305237026885,
+  "mean_ms": 36.522369913291186,
+  "label": "mock"
+}

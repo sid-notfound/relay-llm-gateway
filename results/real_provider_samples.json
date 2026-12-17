@@ -1,0 +1,11 @@
+{
+  "collected": false,
+  "label": "real provider",
+  "reason": "OPENROUTER_API_KEY and GROQ_API_KEY were empty in the local environment, so no Dolly prompts were sent to OpenRouter or Groq.",
+  "how_to_collect": "Put provider keys in .env, restart the API with a provider order that includes openrouter and/or groq, download Dolly with scripts/download_data.py, then run scripts/collect_real_samples.py over several days.",
+  "limits_from_docs": {
+    "openrouter_free_requests_per_day_without_credits": 50,
+    "openrouter_free_requests_per_minute": 20,
+    "source": "https://openrouter.ai/docs/faq and https://openrouter.ai/docs/api_reference/limits"
+  }
+}

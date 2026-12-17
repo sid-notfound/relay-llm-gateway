@@ -1,0 +1,117 @@
+{
+  "collected_at": "2026-12-17T06:42:15.657857+00:00",
+  "provider": "mock",
+  "machine": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor": "arm",
+    "cpu_brand": "Apple M5",
+    "python": "3.12.13",
+    "cpu_count": 10,
+    "uname": {
+      "system": "Darwin",
+      "node": "Mac.lan",
+      "release": "27.2.0",
+      "version": "Darwin Kernel Version 27.2.0: Wed Oct 14 23:48:06 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T8142",
+      "machine": "arm64",
+      "processor": "arm"
+    }
+  },
+  "gateway_overhead_added_p50_ms": 8.156541443895549,
+  "gateway_overhead_added_p95_ms": 8.901888498803604,
+  "direct_p50_ms": 29.964417044539005,
+  "direct_p95_ms": 31.72649415209889,
+  "relay_p50_ms": 38.12095848843455,
+  "relay_p95_ms": 40.628382650902495,
+  "throughput_ramp": [
+    {
+      "workers": 1,
+      "requests": 20,
+      "wall_s": 0.7178568750387058,
+      "rps": 27.86070691169689,
+      "successes": 20,
+      "errors": 0,
+      "p95_ms": 39.53026692033745,
+      "status_counts": {
+        "200": 20
+      }
+    },
+    {
+      "workers": 4,
+      "requests": 40,
+      "wall_s": 0.4503759579965845,
+      "rps": 88.81468757331702,
+      "successes": 40,
+      "errors": 0,
+      "p95_ms": 72.96058899955824,
+      "status_counts": {
+        "200": 40
+      }
+    },
+    {
+      "workers": 8,
+      "requests": 80,
+      "wall_s": 0.3948117090621963,
+      "rps": 202.6282355962175,
+      "successes": 80,
+      "errors": 0,
+      "p95_ms": 97.4586711206939,
+      "status_counts": {
+        "200": 80
+      }
+    },
+    {
+      "workers": 16,
+      "requests": 80,
+      "wall_s": 0.20928775006905198,
+      "rps": 382.2488414807124,
+      "successes": 80,
+      "errors": 0,
+      "p95_ms": 72.44386876700445,
+      "status_counts": {
+        "200": 80
+      }
+    },
+    {
+      "workers": 32,
+      "requests": 96,
+      "wall_s": 0.14318370795808733,
+      "rps": 670.4673413549332,
+      "successes": 96,
+      "errors": 0,
+      "p95_ms": 53.27095871325582,
+      "status_counts": {
+        "200": 96
+      }
+    },
+    {
+      "workers": 64,
+      "requests": 128,
+      "wall_s": 0.18264533299952745,
+      "rps": 700.8117749186133,
+      "successes": 128,
+      "errors": 0,
+      "p95_ms": 92.09058531560001,
+      "status_counts": {
+        "200": 128
+      }
+    },
+    {
+      "workers": 128,
+      "requests": 128,
+      "wall_s": 0.18864183395635337,
+      "rps": 678.534539849818,
+      "successes": 128,
+      "errors": 0,
+      "p95_ms": 116.66474790545179,
+      "status_counts": {
+        "200": 128
+      }
+    }
+  ],
+  "success_rate_without_fallback": 0.915,
+  "success_rate_with_fallback": 1.0,
+  "rate_limit_passed": 8,
+  "rate_limit_configured": 8,
+  "recover_s": 0.03223645803518593
+}

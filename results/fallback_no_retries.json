@@ -1,0 +1,26 @@
+{
+  "label": "mock",
+  "base_url": "http://127.0.0.1:8001",
+  "max_retries": 0,
+  "circuit_failure_threshold": 10000,
+  "injected_fail_rate": 0.4,
+  "note": "Retries disabled and circuit threshold raised so the injected mock fail share is visible without the breaker opening.",
+  "without_fallback": {
+    "requests": 200,
+    "successes": 121,
+    "success_rate": 0.605,
+    "status_counts": {
+      "200": 121,
+      "503": 79
+    }
+  },
+  "with_fallback": {
+    "requests": 200,
+    "successes": 200,
+    "success_rate": 1.0,
+    "failovers": 78,
+    "status_counts": {
+      "200": 200
+    }
+  }
+}

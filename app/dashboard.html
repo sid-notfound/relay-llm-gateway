@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Relay dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <style>
+    :root { color-scheme: light; }
+    body { font-family: ui-sans-serif, system-ui, sans-serif; margin: 0; background: #f4f1ea; color: #1d1a16; }
+    header { padding: 24px 28px 8px; }
+    h1 { margin: 0 0 6px; font-size: 28px; }
+    p { margin: 0; color: #5b564e; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; padding: 16px 28px; }
+    .card { background: #fff; border: 1px solid #e4ddd0; border-radius: 12px; padding: 14px 16px; }
+    .label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: #7a7368; }
+    .value { font-size: 26px; font-weight: 650; margin-top: 4px; }
+    .charts { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; padding: 0 28px 16px; }
+    canvas { width: 100% !important; }
+    table { width: calc(100% - 56px); margin: 0 28px 28px; border-collapse: collapse; background: #fff; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #eee6d8; font-size: 13px; }
+    @media (max-width: 800px) { .charts { grid-template-columns: 1fr; } table { display: block; overflow-x: auto; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Relay</h1>
+    <p>Live request logs from this gateway. Charts refresh every 5 seconds.</p>
+  </header>
+  <section class="grid" id="stats"></section>
+  <section class="charts">
+    <div class="card"><div class="label">Requests per minute</div><canvas id="timeline"></canvas></div>
+    <div class="card"><div class="label">Outcomes</div><canvas id="outcomes"></canvas></div>
+    <div class="card"><div class="label">Requests by provider</div><canvas id="providers"></canvas></div>
+    <div class="card"><div class="label">Average latency by provider (ms)</div><canvas id="latency"></canvas></div>
+  </section>
+  <table>
+    <thead>
+      <tr><th>Time</th><th>Request ID</th><th>Provider</th><th>Outcome</th><th>Latency ms</th><th>Tokens</th><th>Failover</th></tr>
+    </thead>
+    <tbody id="recent"></tbody>
+  </table>
+  <script>
+    const charts = {};
+    function upsertChart(id, type, labels, datasets) {
+      const ctx = document.getElementById(id);
+      if (charts[id]) {
+        charts[id].data.labels = labels;
+        charts[id].data.datasets = datasets;
+        charts[id].update();
+        return;
+      }
+      charts[id] = new Chart(ctx, { type, data: { labels, datasets }, options: { responsive: true, plugins: { legend: { display: type !== 'line' } } } });
+    }
+    function stat(label, value) {
+      return `<div class="card"><div class="label">${label}</div><div class="value">${value}</div></div>`;
+    }
+    async function refresh() {
+      const res = await fetch('/dashboard/data');
+      const data = await res.json();
+      const t = data.totals || {};
+      const requests = Number(t.requests || 0);
+      const successes = Number(t.successes || 0);
+      const successRate = requests ? ((successes / requests) * 100).toFixed(1) + '%' : 'n/a';
+      document.getElementById('stats').innerHTML = [
+        stat('Requests', requests),
+        stat('Success rate', successRate),
+        stat('Failovers', Number(t.failovers || 0)),
+        stat('p50 latency', Number(t.p50_latency_ms || 0).toFixed(1) + ' ms'),
+        stat('p95 latency', Number(t.p95_latency_ms || 0).toFixed(1) + ' ms'),
+      ].join('');
+      const timeline = data.timeline || [];
+      upsertChart('timeline', 'line', timeline.map(r => r.minute.slice(11, 16)), [
+        { label: 'Requests', data: timeline.map(r => r.requests), borderColor: '#b45309', tension: 0.2 },
+        { label: 'Successes', data: timeline.map(r => r.successes), borderColor: '#0f766e', tension: 0.2 }
+      ]);
+      const outcomes = data.by_outcome || [];
+      upsertChart('outcomes', 'doughnut', outcomes.map(r => r.outcome), [
+        { data: outcomes.map(r => r.count), backgroundColor: ['#0f766e', '#b45309', '#9f1239', '#1d4ed8', '#57534e'] }
+      ]);
+      const providers = data.by_provider || [];
+      upsertChart('providers', 'bar', providers.map(r => r.provider), [
+        { label: 'Requests', data: providers.map(r => r.requests), backgroundColor: '#1d4ed8' }
+      ]);
+      upsertChart('latency', 'bar', providers.map(r => r.provider), [
+        { label: 'Avg ms', data: providers.map(r => Number(r.avg_latency_ms || 0).toFixed(1)), backgroundColor: '#b45309' }
+      ]);
+      document.getElementById('recent').innerHTML = (data.recent || []).map(r =>
+        `<tr><td>${(r.created_at || '').replace('T', ' ').slice(0, 19)}</td><td>${r.request_id}</td><td>${r.provider || ''}</td><td>${r.outcome}</td><td>${r.latency_ms == null ? '' : Number(r.latency_ms).toFixed(1)}</td><td>${r.total_tokens ?? ''}</td><td>${r.failover ? 'yes' : 'no'}</td></tr>`
+      ).join('');
+    }
+    refresh();
+    setInterval(refresh, 5000);
+  </script>
+</body>
+</html>
