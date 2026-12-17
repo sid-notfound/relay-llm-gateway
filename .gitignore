@@ -23,9 +23,13 @@ data/*
 
 # Local run output
 *.log
+results/bench_api_*.log
 .DS_Store
 .idea/
 .vscode/
 
 # Docker volumes
 pgdata/
+logs/
+airflow.db
+standalone_admin_password.txt

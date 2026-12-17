@@ -1,0 +1,10 @@
+{
+  "collected_at": "2026-12-17T11:41:40Z",
+  "label": "mock",
+  "note": "EVENT_SINK=kafka, Kafka container stopped, one chat request through the host API.",
+  "chat_status_code": 200,
+  "health_status_code": 200,
+  "dropped_events_before": 2,
+  "dropped_events_after": 3,
+  "kafka_ok_after": false
+}

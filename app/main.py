@@ -10,18 +10,16 @@ from fastapi.responses import HTMLResponse, JSONResponse
 from redis.asyncio import Redis
 from redis.exceptions import RedisError
 
+from app.budget import BudgetStore
 from app.circuit import CircuitBreaker
 from app.config import get_settings
 from app.db import (
     connect_pool,
     dashboard_stats,
     get_team_by_key,
-    insert_log,
-    refund_budget,
-    reserve_budget,
-    settle_budget,
     upsert_team,
 )
+from app.events import EventSink
 from app.gateway import Gateway, budget_estimate
 from app.providers import RuntimeControls, build_providers
 from app.rate_limit import RateLimiter
@@ -53,6 +51,9 @@ async def lifespan(app: FastAPI):
     http = httpx.AsyncClient()
     gateway = Gateway(settings, providers, breaker, runtime, http)
     limiter = RateLimiter(redis)
+    budget = BudgetStore(redis)
+    events = EventSink(settings, pool, redis)
+    await events.start()
 
     if settings.relay_demo_api_key:
         await upsert_team(
@@ -73,8 +74,11 @@ async def lifespan(app: FastAPI):
     app.state.http = http
     app.state.gateway = gateway
     app.state.limiter = limiter
+    app.state.budget = budget
+    app.state.events = events
     app.state.started_at = time.time()
     yield
+    await events.stop()
     await http.aclose()
     await redis.aclose()
     await pool.close()
@@ -130,6 +134,9 @@ async def metrics(request: Request):
             "enabled": request.app.state.runtime.mock.enabled,
         },
         "logs": stats["totals"],
+        "event_sink": request.app.state.settings.event_sink,
+        "dropped_events": await request.app.state.events.dropped_count(),
+        "kafka": await request.app.state.events.kafka_ok(),
     }
 
 
@@ -222,7 +229,7 @@ async def chat_completions(
             **kwargs,
         }
         try:
-            await insert_log(pool, payload)
+            await request.app.state.events.emit(payload)
         except Exception:
             pass
 
@@ -290,7 +297,15 @@ async def chat_completions(
         )
 
     estimate = budget_estimate(body)
-    reservation = await reserve_budget(pool, team["id"], estimate)
+    try:
+        reservation = await request.app.state.budget.reserve(team["id"], estimate, int(team["daily_token_budget"]))
+    except RedisError:
+        await log(team_id=team["id"], outcome="redis_unavailable", status_code=503, error="redis unavailable")
+        return JSONResponse(
+            status_code=503,
+            content=error_body("budget store unavailable", "server_error", "redis_unavailable"),
+            headers={"X-Request-Id": str(request_id)},
+        )
     if not reservation["ok"]:
         await log(team_id=team["id"], outcome="budget_exceeded", status_code=429, error="daily token budget exceeded")
         return JSONResponse(
@@ -301,10 +316,10 @@ async def chat_completions(
 
     result = await request.app.state.gateway.complete(body)
     if result["ok"]:
-        await settle_budget(pool, team["id"], estimate, int(result["total_tokens"] or 0))
+        await request.app.state.budget.settle(team["id"], estimate, int(result["total_tokens"] or 0))
         outcome = "success"
     else:
-        await refund_budget(pool, team["id"], estimate)
+        await request.app.state.budget.refund(team["id"], estimate)
         outcome = "provider_error"
 
     await log(

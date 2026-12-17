@@ -41,6 +41,37 @@ CREATE TABLE IF NOT EXISTS request_logs (
 CREATE INDEX IF NOT EXISTS idx_request_logs_created_at ON request_logs (created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_request_logs_request_id ON request_logs (request_id);
 CREATE INDEX IF NOT EXISTS idx_request_logs_team_id ON request_logs (team_id);
+
+CREATE TABLE IF NOT EXISTS hourly_team_usage (
+    hour_start TIMESTAMPTZ NOT NULL,
+    team_id UUID NOT NULL,
+    requests INTEGER NOT NULL,
+    successes INTEGER NOT NULL,
+    errors INTEGER NOT NULL,
+    tokens BIGINT NOT NULL,
+    failovers INTEGER NOT NULL,
+    PRIMARY KEY (hour_start, team_id)
+);
+
+CREATE TABLE IF NOT EXISTS hourly_provider_health (
+    hour_start TIMESTAMPTZ NOT NULL,
+    provider TEXT NOT NULL,
+    requests INTEGER NOT NULL,
+    successes INTEGER NOT NULL,
+    errors INTEGER NOT NULL,
+    failovers INTEGER NOT NULL,
+    avg_latency_ms DOUBLE PRECISION NOT NULL,
+    p95_latency_ms DOUBLE PRECISION NOT NULL,
+    PRIMARY KEY (hour_start, provider)
+);
+"""
+
+SCHEMA_DEDUPE = """
+DELETE FROM request_logs a
+USING request_logs b
+WHERE a.request_id = b.request_id AND a.id > b.id;
+
+CREATE UNIQUE INDEX IF NOT EXISTS uq_request_logs_request_id ON request_logs (request_id);
 """
 
 
@@ -64,6 +95,7 @@ async def connect_pool(settings: Settings) -> asyncpg.Pool:
     pool = await asyncpg.create_pool(dsn=dsn, **kwargs)
     async with pool.acquire() as conn:
         await conn.execute(SCHEMA)
+        await conn.execute(SCHEMA_DEDUPE)
     return pool
 
 
@@ -162,17 +194,39 @@ async def refund_budget(pool: asyncpg.Pool, team_id: UUID, reserved: int) -> Non
     await settle_budget(pool, team_id, reserved, 0)
 
 
+def _as_uuid(value: Any) -> Any:
+    if value is None or isinstance(value, UUID):
+        return value
+    return UUID(str(value))
+
+
+def _created_at(value: Any) -> Optional[datetime]:
+    if value is None:
+        return None
+    if isinstance(value, datetime):
+        return value
+    return datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+
+
 async def insert_log(pool: asyncpg.Pool, payload: dict[str, Any]) -> None:
-    await pool.execute(
-        """
+    await insert_log_once(pool, payload, ignore_duplicate=False)
+
+
+async def insert_log_once(pool: asyncpg.Pool, payload: dict[str, Any], ignore_duplicate: bool = True) -> bool:
+    created_at = _created_at(payload.get("created_at"))
+    sql = """
         INSERT INTO request_logs (
             request_id, team_id, provider, model, latency_ms,
             prompt_tokens, completion_tokens, total_tokens,
-            outcome, status_code, error, failover, attempts
-        ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13::jsonb)
-        """,
-        payload.get("request_id"),
-        payload.get("team_id"),
+            outcome, status_code, error, failover, attempts, created_at
+        ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13::jsonb, COALESCE($14, NOW()))
+    """
+    if ignore_duplicate:
+        sql += " ON CONFLICT (request_id) DO NOTHING"
+    result = await pool.execute(
+        sql,
+        _as_uuid(payload.get("request_id")),
+        _as_uuid(payload.get("team_id")),
         payload.get("provider"),
         payload.get("model"),
         payload.get("latency_ms"),
@@ -184,7 +238,10 @@ async def insert_log(pool: asyncpg.Pool, payload: dict[str, Any]) -> None:
         payload.get("error"),
         payload.get("failover", False),
         json.dumps(payload.get("attempts") or []),
+        created_at,
     )
+    # asyncpg returns 'INSERT 0 1' or 'INSERT 0 0'
+    return result.endswith("1")
 
 
 async def fetch_log_by_request_id(pool: asyncpg.Pool, request_id: UUID) -> Optional[asyncpg.Record]:

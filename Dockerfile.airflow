@@ -1,0 +1,11 @@
+FROM apache/airflow:3.4.1-python3.12
+
+USER root
+RUN mkdir -p /opt/relay && chown airflow:root /opt/relay
+COPY --chown=airflow:root app /opt/relay/app
+COPY --chown=airflow:root scripts /opt/relay/scripts
+COPY --chown=airflow:root dags /opt/airflow/dags
+ENV PYTHONPATH=/opt/relay
+USER airflow
+# Keep Airflow's own FastAPI/Pydantic pins. Relay rollups only need asyncpg and settings.
+RUN pip install --no-cache-dir asyncpg==0.30.0 pydantic-settings==2.8.1 python-dotenv==1.1.0

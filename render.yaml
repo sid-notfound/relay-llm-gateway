@@ -19,6 +19,8 @@ services:
         generateValue: true
       - key: ENABLE_MOCK
         value: "true"
+      - key: EVENT_SINK
+        value: db
       - key: OPENROUTER_MODEL
         value: openrouter/free
       - key: GROQ_MODEL

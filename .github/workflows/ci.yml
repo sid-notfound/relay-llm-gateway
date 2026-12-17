@@ -30,6 +30,27 @@ jobs:
           --health-interval 5s
           --health-timeout 3s
           --health-retries 10
+      kafka:
+        image: apache/kafka:4.4.0
+        ports:
+          - 9092:9092
+        env:
+          KAFKA_NODE_ID: 1
+          KAFKA_PROCESS_ROLES: broker,controller
+          KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+          KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
+          KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+          KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+          KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+          KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+          KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+          KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+          KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+        options: >-
+          --health-cmd "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092"
+          --health-interval 10s
+          --health-timeout 10s
+          --health-retries 12
     env:
       DATABASE_URL: postgresql://relay:relay@localhost:5432/relay
       REDIS_URL: redis://localhost:6379/0
@@ -37,6 +58,7 @@ jobs:
       PROVIDER_ORDER: mock,mock_backup
       OPENROUTER_API_KEY: ""
       GROQ_API_KEY: ""
+      GEMINI_API_KEY: ""
       MAX_RETRIES: "0"
       RETRY_BACKOFF_S: "0.01"
       CIRCUIT_FAILURE_THRESHOLD: "2"
@@ -44,6 +66,8 @@ jobs:
       MOCK_LATENCY_MS: "5"
       RELAY_DEMO_API_KEY: relay_demo_ci
       RELAY_ADMIN_TOKEN: relay_admin_ci
+      EVENT_SINK: db
+      KAFKA_BOOTSTRAP_SERVERS: localhost:9092
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

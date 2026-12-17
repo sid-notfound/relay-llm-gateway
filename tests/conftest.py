@@ -10,6 +10,7 @@ os.environ.setdefault("ENABLE_MOCK", "true")
 os.environ.setdefault("PROVIDER_ORDER", "mock,mock_backup")
 os.environ.setdefault("OPENROUTER_API_KEY", "")
 os.environ.setdefault("GROQ_API_KEY", "")
+os.environ.setdefault("GEMINI_API_KEY", "")
 os.environ.setdefault("MAX_RETRIES", "0")
 os.environ.setdefault("RETRY_BACKOFF_S", "0.01")
 os.environ.setdefault("CIRCUIT_FAILURE_THRESHOLD", "2")
@@ -21,6 +22,8 @@ os.environ.setdefault("RELAY_ADMIN_TOKEN", "relay_admin_local_only")
 os.environ.setdefault("DEFAULT_RATE_LIMIT_RPM", "60")
 os.environ.setdefault("DEFAULT_DAILY_TOKEN_BUDGET", "20000")
 os.environ.setdefault("PROVIDER_TIMEOUT_S", "2")
+os.environ.setdefault("EVENT_SINK", "db")
+os.environ.setdefault("KAFKA_BOOTSTRAP_SERVERS", "localhost:9092")
 
 from app.config import get_settings
 from app.main import app

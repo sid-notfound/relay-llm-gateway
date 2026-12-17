@@ -1,0 +1,17 @@
+{
+  "collected_at": "2026-12-17T11:44:54.859374+00:00",
+  "hour_start": "2026-12-17T11:00:00+00:00",
+  "first": {
+    "usage_requests": 381,
+    "usage_tokens": 93325,
+    "provider_requests": 318,
+    "ok": true
+  },
+  "rerun": {
+    "usage_requests": 381,
+    "usage_tokens": 93325,
+    "provider_requests": 318,
+    "ok": true
+  },
+  "same_totals": true
+}

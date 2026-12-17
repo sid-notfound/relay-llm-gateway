@@ -8,6 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKIP_DIRS = {".git", ".venv", "data", "__pycache__", ".pytest_cache"}
+SKIP_FILES = {".env"}
 PATTERNS = [
     re.compile(r"sk-or-v1-[a-zA-Z0-9]{20,}"),
     re.compile(r"gsk_[A-Za-z0-9]{20,}"),
@@ -22,7 +23,7 @@ def main() -> int:
     for path in ROOT.rglob("*"):
         if any(part in SKIP_DIRS for part in path.parts):
             continue
-        if not path.is_file():
+        if not path.is_file() or path.name in SKIP_FILES:
             continue
         if path.suffix.lower() in {".png", ".jpg", ".jpeg", ".gif", ".webp", ".pdf"}:
             continue

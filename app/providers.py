@@ -248,6 +248,13 @@ def build_providers(settings: Settings, runtime: RuntimeControls) -> dict[str, A
             settings.groq_api_key,
             settings.groq_model,
         )
+    if settings.gemini_api_key:
+        providers["gemini"] = OpenAICompatProvider(
+            "gemini",
+            settings.gemini_base_url,
+            settings.gemini_api_key,
+            settings.gemini_model,
+        )
     if settings.enable_mock or "mock" in settings.resolved_provider_order():
         runtime.mock.latency_ms = settings.mock_latency_ms
         runtime.mock.fail_rate = settings.mock_fail_rate

@@ -1,11 +1,132 @@
 {
-  "collected": false,
+  "collected": true,
+  "collected_at": "2026-12-17T09:00:25.437707+00:00",
   "label": "real provider",
-  "reason": "OPENROUTER_API_KEY and GROQ_API_KEY were empty in the local environment, so no Dolly prompts were sent to OpenRouter or Groq.",
-  "how_to_collect": "Put provider keys in .env, restart the API with a provider order that includes openrouter and/or groq, download Dolly with scripts/download_data.py, then run scripts/collect_real_samples.py over several days.",
-  "limits_from_docs": {
-    "openrouter_free_requests_per_day_without_credits": 50,
-    "openrouter_free_requests_per_minute": 20,
-    "source": "https://openrouter.ai/docs/faq and https://openrouter.ai/docs/api_reference/limits"
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+  "health": {
+    "status": "ok",
+    "postgres": true,
+    "redis": true,
+    "providers": [
+      "gemini",
+      "mock"
+    ]
+  },
+  "direct_probe": {
+    "gemini-4-hydrogen": {
+      "status": 503,
+      "note": "UNAVAILABLE high demand"
+    },
+    "gemini-4-neon": {
+      "status": 429,
+      "note": "quota exceeded"
+    },
+    "gemini-3.5-flash-lite": {
+      "status": 200,
+      "latency_ms": 594.2
+    }
+  },
+  "relay_chat": {
+    "status_code": 200,
+    "provider": "gemini",
+    "failover": "0",
+    "latency_ms": 1293.0488340789452,
+    "request_id": "153051a4-6e01-4508-b61f-ff7552b85bda",
+    "model": "gemini-3.5-flash-lite",
+    "usage": {
+      "completion_tokens": 27,
+      "prompt_tokens": 12,
+      "total_tokens": 39
+    },
+    "answer_preview": "An API gateway is a single entry point that manages, routes, and secures all requests between clients and a system's backend services."
+  },
+  "failover_when_gemini_disabled": {
+    "status_code": 200,
+    "provider": "mock",
+    "failover": "1"
+  },
+  "sample_size": 4,
+  "rows": [
+    {
+      "prompt": "When did Virgin Australia start operating?",
+      "status_code": 200,
+      "latency_ms": 1160.0008750101551,
+      "provider": "gemini",
+      "failover": "0",
+      "request_id": "371e8eac-f676-4fa5-ad8d-11d65f48c404",
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "completion_tokens": 95,
+        "prompt_tokens": 8,
+        "total_tokens": 103
+      },
+      "answer_preview": "Virgin Australia started operating on **August 31, 2000**. \n\nWhen it first launched, it was known as **Virgin Blue**. It was founded by businessman Sir Richard Branson and transpor",
+      "error": null
+    },
+    {
+      "prompt": "Which is a species of fish? Tope or Rope",
+      "status_code": 200,
+      "latency_ms": 4250.603417051025,
+      "provider": "gemini",
+      "failover": "0",
+      "request_id": "9d4cc2fa-685f-43e4-ad7c-90339d88091d",
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "completion_tokens": 44,
+        "prompt_tokens": 11,
+        "total_tokens": 55
+      },
+      "answer_preview": "**Tope** is a species of fish. \n\nIt is a type of small shark (specifically, a school shark or *Galeorhinus galeus*) found in temperate coastal waters around the world.",
+      "error": null
+    },
+    {
+      "prompt": "Why can camels survive for long without water?",
+      "status_code": 200,
+      "latency_ms": 1517.895666998811,
+      "provider": "gemini",
+      "failover": "0",
+      "request_id": "db7cf282-2d3c-48a8-a79b-10496493a618",
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "completion_tokens": 252,
+        "prompt_tokens": 10,
+        "total_tokens": 262
+      },
+      "answer_preview": "Camels are famous for their ability to go for long periods\u2014sometimes up to several months in the winter\u2014without drinking liquid water. This incredible survival skill is not due to ",
+      "error": null
+    },
+    {
+      "prompt": "Alice's parents have three daughters: Amy, Jessy, and what\u2019s the name of the third daughter?",
+      "status_code": 200,
+      "latency_ms": 793.6832919949666,
+      "provider": "gemini",
+      "failover": "0",
+      "request_id": "820f021c-6f2f-4149-b159-23906b2c486a",
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 25,
+        "total_tokens": 34
+      },
+      "answer_preview": "The third daughter's name is Alice.",
+      "error": null
+    }
+  ],
+  "by_provider": {
+    "gemini": {
+      "requests": 4,
+      "successes": 4,
+      "errors": 0,
+      "latencies_ms": [
+        1160.0008750101551,
+        4250.603417051025,
+        1517.895666998811,
+        793.6832919949666
+      ],
+      "p50_ms": 1338.948271004483,
+      "p95_ms": 3840.697254543192
+    }
   }
 }
